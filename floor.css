@@ -214,11 +214,13 @@ a.ncard:hover .nlink { color: var(--ink); }
 /* on a phone the side rail would sit over the player, which is not allowed:
    lay it out under the clip instead */
 @media (max-width: 760px) {
-  .clip-reel { grid-template-columns: 1fr; }
-  .clip-reel .reel-acts { position: static; display: flex; justify-content: flex-end; gap: 16px; padding: 0 2px; }
+  /* minmax(0, 1fr): without it the 9:16 player's own width sets the column and
+     pushes the clip off a phone screen. The clip takes the height the actions leave. */
+  .clip-reel { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; }
+  .clip-reel .reel-acts { position: static; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; padding: 0 12px 8px; }
   .clip-reel .reel-acts .act { flex-direction: row; gap: 6px; }
   .clip-reel .reel-acts .act span { display: inline; }
-  .clip-credit { padding: 0 2px; }
+  .clip-credit { padding: 0 12px; }
 }
 .clip-screen .clip-poster { width: 100%; height: 100%; object-fit: cover; display: block; }
 .clip-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

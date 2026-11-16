@@ -828,6 +828,7 @@ function thumbHTML(p) {
 }
 async function meView() {
   if (ME) return profileView(ME.handle, true);
+  document.title = 'Profile | The Trading Floor';
   if (SESSION) return shell('me', `<div class="page">${emptyBlock('Finish your profile.', 'You are signed in. Pick a handle and a three-letter badge to start posting.', `<button class="btn btn-floor" data-act="setup">Set up profile</button> <button class="btn btn-line" data-act="signout">Sign out</button>`)}</div>`);
   return shell('me', `<div class="page">${emptyBlock('You are not signed in.', 'Sign in with Google or your email to post trades, upload replays, publish strategies and follow other traders.', `<button class="btn btn-floor" data-act="signin">Sign in or join</button>`)}</div>`);
 }
