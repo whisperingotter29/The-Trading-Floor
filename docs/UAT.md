@@ -1,118 +1,237 @@
-# The Trading Floor: User Acceptance Testing (UAT)
+# Trading Grounds: User Acceptance Testing (UAT) Plan
 
-| | |
+## Project overview
+This plan checks that the live web app meets its user stories and is ready for real traders, from the user's side. It follows the department's UAT template: environment and scope, an execution log, detailed test cases, a defect log and sign-off.
+
+| Project detail | Information |
 |---|---|
-| Product | The Trading Floor, a social network for day traders (web app) |
-| Version under test | Live site, `main` at 4abe4ba (deployed 2026-09-24) |
-| Test environment | https://the-trading-floor-green.vercel.app (production database) |
-| Owner | Arjun |
-| Reviewer | PJ (review session 2026-11-16) |
+| Project name | Trading Grounds. The beta app still shows its old name, The Trading Floor; renaming waits for a trademark search. |
+| Lead developer | Arjun |
+| Testing mentor | PJ |
+| UAT dates | Developer pre-check 2026-11-16 and 2026-12-05; PJ's production test at the next session; tester rounds from December 2026 |
+| Link to production | https://the-trading-floor-green.vercel.app |
+| GitHub repository | https://github.com/whisperingotter29/The-Trading-Floor |
+| Version under test | `main` at 252bc6a, deployed 2026-12-05 (adds Report a bug, Sentry wiring, the phone Replays fix) |
 | Feedback form | https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform |
-| Status | Plan written; developer pre-check run on 2026-11-16; round 1 (5 testers) starting |
-| Shareable copy | [Google Doc](https://docs.google.com/document/d/1SXpv3fphF1yJ2LhDr_1Rzt27k6O5wP5yuxq_vLkbStI/edit) (snapshot of 2026-11-16; this file is the working copy) |
+| Bug report form | https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform (also linked from every page of the app) |
 
-## 1. Purpose
-Confirm that real day traders can join The Trading Floor, post their trades, interact with other traders and publish a strategy without help, and that they find it useful enough to come back. The results decide which minor fixes go in before the MVP is finalised at Checkpoint 5.
+## 1. Test environment and scope
+Testing runs on the hosted production app only, with the production database. Everything a tester posts is public.
 
-## 2. Scope
-**In scope:** the live web app on desktop and phone browsers: browsing, sign-up and profile, posting trades (images and screen recordings), the Floor feed, likes, comments, saves and shares, following, Replays, News, Explore, the strategy builder and Discover, reporting and blocking, deleting posts and accounts, and the Terms and Privacy pages.
+**Browsers and devices**
 
-**Out of scope:**
-- The iPhone app: there is no TestFlight build yet.
-- Features that exist only on staging (settings and private accounts, the following feed, Trending, the navy, cream and coral look).
-- Features not built: direct messages, notifications, verified P/L.
-
-## 3. Testers and rounds
-| Round | Who | Target | When |
-|---|---|---|---|
-| 1 | 5 selected testers | 5 completed feedback forms | Starting 2026-11-16 |
-| 2 | Round 1 plus new testers | At least 10 users' feedback (Checkpoint 5) | By mid-December 2026 |
-| 3 | Wider group | 30-40 unique users, feedback analysed | End of 2026 / early 2027 |
-
-Tester profile: people who day-trade or are learning to (futures, forex, stocks or crypto), with a mix of phone and laptop users. Round 1 should include at least two people testing on a phone.
-
-## 4. Entry criteria (before inviting testers)
-- [x] Live site up; every page loads (pre-check, section 7).
-- [x] Feedback form accepting responses.
-- [ ] Google sign-in works for an account outside the project team. In Google Cloud, OAuth consent screen, the publishing status must be **In production**; in "Testing", only listed test users can sign in.
-- [ ] The Floor has content. Today it has 0 posts and 0 strategies. Post at least 5 real trades (including 1 screen recording) and publish 1 strategy first.
-- [ ] Form responses linked to a Google Sheet (Form, Responses, Link to Sheets).
-- [ ] Known issues written down, so testers are told about them (section 8).
-
-## 5. Acceptance criteria (exit)
-The MVP is accepted when, across the testers in a round:
-1. At least 80% complete the core tasks UAT-02, UAT-04, UAT-06 and UAT-08 without help.
-2. No open critical or high defect in the core loop: sign up, post, see it in the feed, interact.
-3. Average "How easy was it to sign up" (form Q3) is at least 4 out of 5, and "How easy was it to post a trade" (Q4) is at least 4 out of 5.
-4. Average "How useful would it be for your own trading" (Q5) is at least 3.5 out of 5.
-5. Every bug reported is logged with a severity and a decision (fix now, fix later or won't fix).
-
-## 6. Test scenarios
-Testers get the task list in plain words. The "expected" column is what counts as a pass.
-
-| ID | Task for the tester | Expected result |
+| | Version | How it is tested |
 |---|---|---|
-| UAT-01 | Open the site and look around without signing in: landing page, the Floor, Replays, News | Every page loads in under 5 seconds with no error. Signing in is only asked for when you try to do something. |
-| UAT-02 | Join with Google and set up your profile: handle, badge, colour, markets, optional picture | Profile is created and you land on the Floor. The handle is shown as permanent; offensive names are refused. |
-| UAT-03 | Sign in with the email link or 6-digit code instead | The email arrives within a minute and signs you in. |
-| UAT-04 | Post a trade from a chart screenshot: market, timeframe, session, long or short, P/L, R:R, caption | The live preview matches. The post appears at the top of the Floor and on your profile with the right P/L stamp. |
-| UAT-05 | Post a screen recording of a trade (under 50 MB) | It uploads with progress, plays in the post and appears in Replays. |
-| UAT-06 | On another trader's post: like (or double-tap), comment, save, share | Counts update at once. The author sees the like and the comment. The share link opens that post. |
-| UAT-07 | Find a trader in Explore and follow them | The button changes to Following and both follower counts change. |
-| UAT-08 | Build a strategy with at least 3 steps, a checklist and one step image, then publish it | It opens as its own page and shows in Discover. Another tester can follow or fork it. |
-| UAT-09 | Search Explore for a trader's handle, a market (for example MGC) and a strategy name | Each search finds the right result; no matches gives a clear message. |
-| UAT-10 | News: watch a video, switch to Headlines, filter by one source, open a headline | Videos play; the filter works; the headline opens the publisher's page. |
-| UAT-11 | Replays: scroll the feed, turn the sound on, open a creator's credit | Videos play in view and pause out of view; the credit links to the creator on YouTube. |
-| UAT-12 | Report a post, then block that trader, then unblock | The report is confirmed. While blocked, neither of you sees the other's posts. |
-| UAT-13 | Delete one of your posts, then (optional, at the end) delete your account | The post disappears everywhere. Account deletion asks for your handle, signs you out and removes your profile. |
-| UAT-14 | Repeat UAT-01, 04, 06 and 11 on a phone browser | Nothing is cut off or needs sideways scrolling; buttons are easy to tap. |
-| UAT-15 | Open the Terms and Privacy pages from the footer | Both load and are readable. |
+| Chrome (macOS) | 158 | Automated signed-out run, plus manual signed-in cases |
+| Safari (macOS) | 27.0.1 | Automated signed-out run, plus manual signed-in cases |
+| Edge (macOS or Windows) | current | Automated signed-out run, plus manual signed-in cases |
+| Phone browsers | Safari on iPhone, Chrome on Android | Manual, by testers (UAT-14); layout also checked at 390 px |
 
-## 7. Developer pre-check (2026-11-16)
-Run by Arjun's development assistant on the live site, signed out, in Chrome at desktop width (1024 px) and phone width (375 px). Signed-in tasks are run during the MVP recording dry run (two accounts) and by the testers.
+**Integrations under test:** Supabase Auth (Google sign-in and email code), the Postgres database with row-level security, Supabase Storage for uploads (50 MB limit), the `fetch-news` Edge Function (RSS and YouTube, every 15 minutes), Google Forms (bug reports and feedback). Sentry crash reporting is wired in but stays off until its DSN is added.
 
-| ID | Result | Notes |
-|---|---|---|
-| UAT-01 | Pass | The Floor, Replays, News, Explore, Discover, the builder and the profile all load. The data the pages read (`posts_feed`, `news_feed`, `clips_feed`, `strategies_list`, `profiles_stats`) all return 200. The Floor shows its empty state: 0 posts. |
-| UAT-02 | Partly checked | "Post a trade" while signed out opens the sign-in sheet, which offers Continue with Google and email. Google sign-in is in use: all 5 existing accounts joined through Google. Profile setup to be run with a new account. |
-| UAT-03 | Fail | See D3. The only email sign-up on the live site never confirmed. Supabase's built-in mailer only sends to members of the project team. |
-| UAT-04 to UAT-08 | Not run yet | Need signed-in accounts; covered by the recording dry run. |
-| UAT-09 | Pass (empty) | Search runs as you type and shows "No matches" with a hint. Needs content to test hits. |
-| UAT-10 | Pass | 8 source filter chips; 24 headline links on Headlines; news refreshed today. |
-| UAT-11 | Pass on desktop, fail on phone | See D1. |
-| UAT-12, UAT-13 | Not run yet | Need two signed-in accounts. |
-| UAT-14 | Fail (Replays only) | No sideways scrolling on the Floor, News, Explore, Discover or the builder at 375 px. Replays is cut off (D1). |
-| UAT-15 | Pass | Both pages load ("Last updated 14 September 2026"). |
+**Excluded:** localhost and the staging environment (paused); the iPhone app (no TestFlight build yet); features built only on staging (settings and private accounts, the following feed, Trending, the new look); features not built (direct messages, notifications, verified P/L).
 
-## 8. Defects and known issues
+**Entry criteria (before inviting testers)**
+- [x] Live site up; every page loads (section 2).
+- [x] Feedback form and bug report form accepting responses.
+- [ ] Google sign-in works for an account outside the project team (Google Cloud, Google Auth Platform, Audience: publishing status **In production**).
+- [ ] The Floor has content: at least 5 real trades (1 screen recording) and 1 strategy. Today it has none.
+- [ ] Form responses linked to Google Sheets.
+
+**Exit criteria (acceptance).** Across a round of testers: 80% complete UAT-02, 04, 06 and 08 without help; no open critical or high defect in the core loop (sign up, post, see it, interact); average sign-up ease and posting ease at least 4 out of 5; average usefulness at least 3.5 out of 5; every reported bug logged with a severity and a decision.
+
+## 2. Test execution log
+Status per browser. "Pass (auto)" means the automated signed-out run on 2026-12-05 passed; "Manual" means it needs a signed-in person (PJ or a tester); "Pending" means not run yet.
+
+| Test ID | User story | Expected result | Chrome | Safari | Edge | Phone |
+|---|---|---|---|---|---|---|
+| UAT-01 | Browse without an account | Every main page loads in under 5 s with no error | Pass (auto) | Pending | Pending | Manual |
+| UAT-02 | Join with Google and set up a profile | Profile created; lands on the Floor | Sign-in sheet: Pass (auto). Rest: Manual | Manual | Manual | Manual |
+| UAT-03 | Sign in with an email code | Email arrives within a minute and signs in | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) |
+| UAT-04 | Post a trade from a screenshot | Post at the top of the Floor with the right P/L stamp | Manual | Manual | Manual | Manual |
+| UAT-05 | Post a screen recording | Uploads, plays, appears in Replays | Manual | Manual | Manual | Manual |
+| UAT-06 | Like, comment, save and share a post | Counts update; share link opens the post | Manual | Manual | Manual | Manual |
+| UAT-07 | Follow a trader | Button shows Following; counts change | Manual | Manual | Manual | Manual |
+| UAT-08 | Build and publish a strategy | Own page; listed in Discover | Manual | Manual | Manual | Manual |
+| UAT-09 | Search Explore | Right results; clear "No matches" message | Pass (auto, no-match case) | Pending | Pending | Manual |
+| UAT-10 | Read News | Videos play; Headlines filter; publisher links | Pass (auto) | Pending | Pending | Manual |
+| UAT-11 | Watch Replays | Clip plays; creator credit links to YouTube | Pass (auto) | Pending | Pending | Manual |
+| UAT-12 | Report and block | Report confirmed; blocked trader hidden | Manual | Manual | Manual | Manual |
+| UAT-13 | Delete a post and the account | Post gone everywhere; account removed | Manual | Manual | Manual | Manual |
+| UAT-14 | Use it on a phone | Nothing cut off; no sideways scroll | Pass (auto, 390 px) | Pending | Pending | Manual |
+| UAT-15 | Read Terms and Privacy | Both pages load and read well | Pass (auto) | Pending | Pending | Manual |
+| UAT-16 | Report a bug | Form opens with page, device and browser filled in | Pass (auto) | Pending | Pending | Manual |
+| UAT-17 | Find, follow and fork a strategy | Following count changes; fork opens the builder | Manual | Manual | Manual | Manual |
+
+## 3. Detailed test cases (user stories)
+Each case gives the user story, what has to be true first, the exact inputs, the steps and the expected result. A case passes only if every expected result is met.
+
+### UAT-01: Browse without an account
+- **User story:** As a trader who has never heard of the site, I want to look around before signing up, so that I can decide whether it is worth joining.
+- **Prerequisites:** Signed out (private window). Internet connection.
+- **Inputs:** none.
+- **Steps:**
+  1. Open https://the-trading-floor-green.vercel.app.
+  2. Scroll the landing page to the footer.
+  3. Click Enter the floor, then open each tab: The Floor, Replays, News, Explore, Strategy builder, Profile. Open Discover from the Floor's side panel or the landing footer.
+- **Expected result:** Each page shows its content (or its empty state) in under 5 seconds with no "Could not load this" message. Nothing asks you to sign in until you try to post, like, comment, follow or save.
+- **Remarks:** 2026-12-05 Chrome load times: Floor 1.5 s, Replays 0.6 s, News 0.4 s, Explore 0.4 s, Discover 0.2 s, builder and Profile instant.
+
+### UAT-02: Join with Google and set up a profile
+- **User story:** As a new trader, I want to join with my Google account and pick a handle and badge, so that my trades are credited to me.
+- **Prerequisites:** Signed out. A Google account that has never used the site. Google sign-in published for outside users (section 1).
+- **Inputs:** Display name `Test Trader`; handle `test.trader01`; badge `TTR`; badge colour Ticket paper; markets MES and MGC; bio `Testing for UAT`; optional profile picture (PNG under 50 MB).
+- **Steps:**
+  1. Click Post a trade. The sign-in sheet opens.
+  2. Click Continue with Google and finish Google's screens.
+  3. In Set up your profile, enter the inputs above and click Save profile.
+  4. Negative checks before saving: a handle of `ab` (too short); a handle with a swear word; a badge of `T1` (letters only).
+- **Expected result:** The toast says "Welcome to the floor, @test.trader01" and you are on the Floor; the rail shows your badge. Handle `ab` gives "Handles are 3 to 20 characters: lowercase letters, numbers, dots and underscores." An offensive handle is refused. The badge field only accepts letters and needs exactly three. In Edit profile the handle cannot be changed.
+
+### UAT-03: Sign in with an email code
+- **User story:** As a trader without a Google account, I want to sign in with my email, so that I can still join.
+- **Prerequisites:** Signed out. An email inbox you can open.
+- **Inputs:** Your email address; the 6-digit code from the email.
+- **Steps:** Open the sign-in sheet, type the email, click Email me a sign-in link, then click the link in the email or type the code and click Sign in with code.
+- **Expected result:** The email arrives within a minute; the link or code signs you in; first-time users see profile setup.
+- **Remarks:** Fails today for anyone outside the project team (D3). Testers should use Google until custom SMTP is set up.
+
+### UAT-04: Post a trade from a chart screenshot
+- **User story:** As a trader, I want to post a trade I took with its chart and result, so that others see the trade and the reasoning, not just a P/L number.
+- **Prerequisites:** Signed in with a profile. A chart screenshot (PNG or JPG, under 50 MB).
+- **Inputs:** Market `MGC`; timeframe `5m`; session `New York`; side Long; result Profit; amount `420`; risk:reward `2.5`; caption `London low swept, entered on the 5m FVG retest.`
+- **Steps:**
+  1. Click Post a trade and upload the screenshot.
+  2. Fill in the inputs above. Watch the line under the ticket.
+  3. Click Post to the floor.
+  4. Negative checks: post with no file; amount `abc`; risk:reward `-1`; a 60 MB file; a .pdf file.
+- **Expected result:** The preview shows the image; the line reads "Shows on your post as +$420, risk:reward 1:2.5". After posting, the toast says "Posted to the floor", the post is at the top of the Floor and on your profile with a +$420 stamp, MGC 5m, New York, Long. Negative checks show: "Add a screenshot or screen recording of the trade."; "Enter the profit or loss as a dollar amount…"; "Write risk:reward as a number…"; "That file is over 50 MB…"; "That file type is not supported…".
+
+### UAT-05: Post a screen recording of a trade
+- **User story:** As a trader, I want to post a screen recording of my trade, so that people can watch how it played out.
+- **Prerequisites:** Signed in. An MP4 or MOV under 50 MB.
+- **Inputs:** The recording; market `MES`; side Short; result Loss; amount `150`; caption `Stopped out above the Asia high.`
+- **Steps:** Post a trade, upload the video, fill in the inputs, post. Then open Replays.
+- **Expected result:** The button shows "Uploading video…" while it uploads. The post plays muted in the Floor when in view and shows a −$150 stamp. The recording appears in Replays.
+
+### UAT-06: Like, comment, save and share a post
+- **User story:** As a trader, I want to react to other people's trades, so that I can join the conversation.
+- **Prerequisites:** Signed in. At least one post by someone else on the Floor.
+- **Inputs:** Comment `Clean entry. What was your stop?`
+- **Steps:** On another trader's post: click like (or double-tap the media), type the comment and click Post, click save, click share.
+- **Expected result:** The like count goes up by one at once and the heart fills; the comment appears under the post; save shows "Saved" and the bookmark fills (saved posts are private to you); share copies a link ("Link copied") that opens that post. Clicking like or save again undoes it.
+
+### UAT-07: Follow a trader
+- **User story:** As a trader, I want to follow traders I learn from, so that I can keep up with their trades.
+- **Prerequisites:** Signed in. Another trader exists.
+- **Inputs:** The other trader's handle.
+- **Steps:** Search the handle in Explore, open their profile, click Follow. Check both profiles' follower and following counts. Click again to unfollow.
+- **Expected result:** The button changes to Following; their follower count and your following count each go up by one, and back down after unfollowing.
+
+### UAT-08: Build and publish a strategy
+- **User story:** As a trader, I want to write my strategy step by step and publish it, so that others can follow it and I can tag my trades with it.
+- **Prerequisites:** Signed in. One chart image for a step.
+- **Inputs:** Name `London Sweep to FVG`; one-line summary `Fade the London sweep of the Asia range into a 5m fair value gap`; market MES; session London; timeframe 5m; style ICT; page look Ticket paper. Steps: (1) Setup "Mark the Asia range" with checklist item `Asia high and low marked`; (2) Trigger "London sweeps one side"; (3) Entry "Enter on the 5m FVG retest" with the step image.
+- **Steps:**
+  1. Open Strategy builder and fill in the inputs, using Add step for each step and Add for the checklist item.
+  2. Negative checks: a name of `abc`; only one step; a step with no title.
+  3. Click Publish strategy.
+  4. Open Discover and search `London`.
+- **Expected result:** The live preview updates as you type. Negative checks show "Give the strategy a name of at least 4 characters.", "Add at least 2 steps." and "Step 3 needs a title.". After publishing, the toast says "Strategy published" and the strategy opens as its own page in the chosen look with all three steps, the checklist and the image. It is listed in Discover. Your next trade can pick it under Strategy used.
+
+### UAT-09: Search Explore
+- **User story:** As a trader, I want to search for traders, markets and strategies, so that I can find what is relevant to me.
+- **Prerequisites:** Content exists (at least one trader, an MGC post and a strategy).
+- **Inputs:** A trader's handle; `MGC`; a strategy name; `zzqqxx` (no match).
+- **Steps:** Type each input into the Explore search box; switch between the result filters.
+- **Expected result:** Results update as you type and show the matching trader, the MGC trades and the strategy. `zzqqxx` shows "No matches." with a hint to try a handle, a market like MGC, or a strategy name.
+
+### UAT-10: Read market News
+- **User story:** As a trader, I want market news and video in one place, so that I do not have to leave the site before a session.
+- **Prerequisites:** none (signed in or out).
+- **Inputs:** none.
+- **Steps:** Open News, play a video, switch to Headlines, pick one source chip, click a headline.
+- **Expected result:** Videos play; Headlines shows source chips (8 on 2026-12-05) and headline cards; picking a source shows only that source; a headline opens the publisher's page in a new tab. News is no more than about 15 minutes old.
+
+### UAT-11: Watch Replays
+- **User story:** As a trader, I want a vertical feed of trade recordings and creator clips, so that I can learn from how other people trade.
+- **Prerequisites:** none.
+- **Steps:** Open Replays, scroll through a few clips, turn sound on, click the creator's name.
+- **Expected result:** The clip in view plays and the others pause; sound turns on and off; the creator credit opens their video on YouTube. On a phone the clip and its buttons fit the screen (fixed 2026-12-05, D1).
+
+### UAT-12: Report and block
+- **User story:** As a trader, I want to report bad content and block people, so that the floor stays useful and safe.
+- **Prerequisites:** Signed in. Two accounts (A and B); B has a post.
+- **Inputs:** Reason "Spam or misleading"; detail `UAT test report, please ignore`.
+- **Steps:** As A, open B's post menu, Report post, pick the reason, add the detail, Send report. Then Block this trader and confirm. Check the Floor as A and as B. Then unblock from B's profile.
+- **Expected result:** "Report sent. Thank you." While blocked, A does not see B's posts or comments and B does not see A's. After unblocking, both appear again.
+
+### UAT-13: Delete a post, then the account
+- **User story:** As a trader, I want to delete what I posted and my whole account, so that I stay in control of my data.
+- **Prerequisites:** Signed in with a test account that has a post. Run the account part last.
+- **Inputs:** The account's handle, typed exactly.
+- **Steps:** Delete one of your posts from its menu. Then on Profile choose Delete account, type a wrong handle once, then the right one, and click Delete my account.
+- **Expected result:** "Post deleted" and the post is gone from the Floor, Replays and your profile. A wrong handle gives "Type your handle exactly to confirm." The right one signs you out with "Your account has been deleted." and the profile no longer opens.
+- **Remarks:** Uploaded files stay in storage after account deletion (defect #3).
+
+### UAT-14: Use it on a phone
+- **User story:** As a trader on my phone, I want every page to fit the screen, so that I can use the site on the go.
+- **Prerequisites:** A phone (iPhone Safari or Android Chrome).
+- **Steps:** Repeat UAT-01, UAT-04, UAT-06 and UAT-11 on the phone.
+- **Expected result:** No page needs sideways scrolling; nothing is cut off; buttons are easy to tap; the bottom tab bar and the top bar (with the Report a bug icon) stay visible.
+- **Remarks:** 2026-12-05, Chrome at 390 px: no sideways overflow on the Floor, Replays, News, Explore, Discover or the builder; the Replays clip fits exactly.
+
+### UAT-15: Read the Terms and Privacy pages
+- **User story:** As a trader, I want to read the terms and how my data is used, so that I know what I am agreeing to.
+- **Steps:** From the landing page footer open Privacy, then Terms.
+- **Expected result:** Both load and are readable on desktop and phone. Privacy is dated 5 December 2026 and lists Supabase, Vercel, Sentry and Google Forms.
+
+### UAT-16: Report a bug
+- **User story:** As a tester, I want to report a problem from the page where it happened, so that the developer can reproduce and fix it.
+- **Prerequisites:** none (signed in or out).
+- **Inputs:** What went wrong `Test report from UAT, please ignore`; steps `1. Opened Replays 2. Clicked Report a bug`; expected `Nothing, this is a test`; severity Low.
+- **Steps:** Open Replays. Click Report a bug (bottom of the left rail on a laptop; the bug icon at the top on a phone). Fill in the inputs and submit.
+- **Expected result:** The bug form opens in a new tab with "Where in the app?" set to Replays, Device and Browser already chosen, and Page link and Technical details filled in. Submitting shows the thank-you message, and the response appears in the form's Responses tab.
+- **Remarks:** 2026-12-05 Chrome: the link carried area Replays, browser Chrome, device Laptop or desktop, and the form showed them selected.
+
+### UAT-17: Find, follow and fork a strategy
+- **User story:** As a trader, I want to find strategies other people published and follow or copy them, so that I can learn and adapt them.
+- **Prerequisites:** Signed in. A strategy published by someone else.
+- **Steps:** Open Discover, sort by Most followed, Most forked and Newest, filter by a market, open a strategy, click Follow strategy, then Fork into builder.
+- **Expected result:** Sorting and filtering change the order and list. Follow strategy changes to Following and the following count goes up by one. Fork opens the builder with a copy of the steps; publishing it makes a new strategy credited to you, and the original's fork count goes up.
+
+## 4. Defect log
 Severity: **critical** blocks the core loop for everyone; **high** blocks a core task for some testers; **medium** works but is wrong or confusing; **low** is cosmetic.
 
-| ID | Severity | Where | Problem | Plan |
+| Defect ID | Severity | Description | Steps to reproduce | Status |
 |---|---|---|---|---|
-| D1 | Medium | Live + staging, phones | Replays: the creator clip is pushed right and cut off, and the action row (like, comment, sound) runs off the screen at phone widths. Cause: the reel's grid column (`.clip-reel`, `grid-template-columns: 1fr` in `floor.css`) grows to the 9:16 player's width (517 px on a 375 px screen). | Fix written and checked at 375 px on branch `fix/phone-replays` (9f90941); not live yet. |
-| D2 | Low | Live | Signed out, the Profile page keeps the previous page's browser-tab title (for example "Strategy builder"). | Fixed on the same branch; not live yet. |
-| D3 | High (for testers) | Live | Email sign-in only reaches the project team, so a tester without a Google account cannot join. | Tell testers to use Google sign-in. Before round 2, set up custom SMTP in Supabase (Auth, SMTP). |
-| #3 | Medium | Live + staging | Deleting an account leaves the person's uploaded images and videos in the public media bucket, while the Privacy page promises they are deleted. | Fix before round 2. |
-| #4 | Low | Live + staging | Notification and display preferences can be read through the API. | Later. |
-| R1 | Readiness | Live | The Floor is empty: 0 posts, 0 strategies. | Seed content before round 1 (section 4). |
+| D1 | Medium | Replays: on phones the creator clip was pushed right and cut off and the action row ran off the screen. | Open Replays at 375 px wide. | Fixed, live 2026-12-05 (252bc6a). Verified at 390 px in Chrome. |
+| D2 | Low | Signed out, Profile kept the previous page's tab title. | Open the builder, then Profile, signed out. | Fixed, live 2026-12-05. Verified in Chrome. |
+| D3 | High (for testers) | Email sign-in only reaches the project team, so a tester without Google cannot join. | Sign in with an outside email address; no email arrives. | Open. Testers use Google; custom SMTP in Supabase before round 2. |
+| #3 | Medium | Deleting an account leaves its uploaded files in the public media bucket, though the Privacy page says they are deleted. | Delete an account that posted media; the file URL still opens. | Open. Fix before round 2. |
+| #4 | Low | Notification and display preferences can be read through the API. | Query the preferences table with the public key. | Later. |
+| R1 | Readiness | The Floor is empty: 0 posts, 0 strategies. | Open the Floor. | Open. Seed before round 1. |
 
-Issues #1, #2 and #5 affect only staging features and are not part of this UAT.
+New bugs come in through the bug report form. Copy each one here with the next D-number, a severity and a decision (fix now, fix later or won't fix).
 
-## 9. How feedback is collected and analysed
-- **Collect:** each tester gets the site link, the task list (section 6) and the feedback form. Ask them to finish the form the same day. Note each tester in the tester tracker: name, device, invited, signed up, posted, form done.
-- **Tag** every free-text answer (form Q7-Q9) as: bug, usability, feature request or praise. Bugs get a severity and a D-number here.
-- **Measure:** average Q3, Q4, Q5 and Q6; NPS from Q11 (% of 9-10 minus % of 0-6); and the vote count for Q10, "what to build next".
-- **Decide minor fixes:** a fix goes in before the MVP is finalised only if it (a) blocks or confuses a core task or was raised by at least 2 testers, (b) takes less than a day, and (c) does not change the database design. Everything else goes on the post-MVP list.
+## 5. How feedback is collected and analysed
+- **Collect:** each tester gets the site link, the task list (section 3, in plain words), the feedback form and the bug form. Track them in the tester tracker (name, device, invited, signed up, posted, form done). See `docs/USER_TESTING.md`.
+- **Tag** every free-text answer as bug, usability, feature request or praise. Bugs get a severity and a D-number here.
+- **Measure:** averages for sign-up ease, posting ease, usefulness and look; NPS (% of 9-10 minus % of 0-6); votes for what to build next.
+- **Minor fixes** go in before the MVP is final only if they block or confuse a core task or were raised by at least 2 testers, take under a day, and do not change the database design.
 
-## 10. Results by round
-| Round | Testers | Core tasks completed | Q3 sign-up | Q4 posting | Q5 usefulness | NPS | New bugs | Accepted? |
+## 6. Results by round
+| Round | Testers | Core tasks completed | Sign-up ease | Posting ease | Usefulness | NPS | New bugs | Accepted? |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0 / 5 | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
+| 1 (5 testers) | 0 / 5 | | | | | | | |
+| 2 (at least 10) | | | | | | | | |
+| 3 (30-40) | | | | | | | | |
 
-## 11. Sign-off
-| Role | Name | Decision | Date |
+## 7. Final sign-off
+The system is acceptable for wider testing once every case above has run in Chrome, Safari and Edge and no critical or high defect is open, apart from D3, which has a workaround (Google sign-in).
+
+| Role | Name | Signature | Date |
 |---|---|---|---|
-| Developer | Arjun | | |
-| Reviewer | PJ | | |
+| Student developer | Arjun | | |
+| Project mentor | PJ | | |
+| Strategist | | | |

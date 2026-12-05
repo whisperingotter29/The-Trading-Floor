@@ -4,9 +4,11 @@ v1 is everything on the `staging` branch as of 2026-11-06. Most of it is live; a
 
 | | Live site | Staging |
 |---|---|---|
-| URL | https://the-trading-floor-green.vercel.app | https://the-trading-floor-git-staging-arjun-s-projects12.vercel.app |
-| Branch | `main` (4abe4ba) | `staging` |
-| Database | Supabase `grcldjuolszcidfitxgo` | Supabase `oekffltpjxnpmzbqnwvk` (separate accounts and posts) |
+| URL | https://the-trading-floor-green.vercel.app (use this one) | Vercel previews only, for development |
+| Branch | `main` (252bc6a, 2026-12-05) | `staging` |
+| Database | Supabase `grcldjuolszcidfitxgo` | Supabase `oekffltpjxnpmzbqnwvk`, paused since 2026-11-14 |
+
+Since 2026-12-05 the live site also has a Report a bug link on every page (opens a prefilled Google Form) and Sentry crash reporting wired in, off until its DSN is added in `monitor.js`.
 
 Stack: static HTML/CSS/JS with hash routing and GSAP; Supabase for auth, Postgres with row level security, storage, the `fetch-news` Edge Function and pg_cron; Vercel hosting; Capacitor 7 iOS wrapper (`app.thetradingfloor.ios`).
 

@@ -1,13 +1,17 @@
 # The Trading Floor
 
+**Live app (use this for testing and sharing): https://the-trading-floor-green.vercel.app**. Landing page: https://whisperingotter29.github.io/trading-grounds/ (the app is being renamed Trading Grounds). Report bugs with the form linked at the bottom of the app's side rail, or https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform.
+
 Static front end (HTML/CSS/JS, GSAP from cdnjs) backed by Supabase for accounts, database and media storage. Deploy the folder to Vercel as a static site; there is no build step.
 
 ## Environments
 | | Production | Staging |
 |---|---|---|
 | Branch | `main` | `staging` |
-| URL | https://the-trading-floor-green.vercel.app | https://the-trading-floor-git-staging-arjun-s-projects12.vercel.app (and every Vercel preview) |
-| Supabase | `The-Trading-Floor` (`grcldjuolszcidfitxgo`) | `The-Trading-Floor-staging` (`oekffltpjxnpmzbqnwvk`) |
+| URL | https://the-trading-floor-green.vercel.app | Vercel previews of `staging`, developer use only |
+| Supabase | `The-Trading-Floor` (`grcldjuolszcidfitxgo`) | `The-Trading-Floor-staging` (`oekffltpjxnpmzbqnwvk`), **paused since 2026-11-14** |
+
+- Testers, reviewers and every shared link use the production URL. Staging previews load but show no data while the staging database is paused (the free Supabase plan allows two active projects).
 
 - Work on `staging` (or a branch off it). Pushing `main` is what changes the live site.
 - `build-web.mjs` writes `www/env.js`: `production` for Vercel's production build or an iOS build from `main`, `staging` for everything else. `data.js` also pins the live domain to production, and a local server run from the repo root uses staging.
