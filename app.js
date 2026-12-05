@@ -47,6 +47,7 @@ const I = {
   upload: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
   camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  bug: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="8" height="13" rx="4"/><path d="M12 11v9M9.5 4.5 11 7M14.5 4.5 13 7M8 11H4M8 15H4M16 11h4M16 15h4"/></svg>',
   flag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
   block: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg>',
   news: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H4zM17 9h3v8a2 2 0 0 1-3 0V9z"/><path d="M7 8h7M7 11h7M7 14h4"/></svg>',
@@ -420,8 +421,9 @@ function shell(active, inner) {
       <nav aria-label="Main">${links}</nav>
       <button class="btn btn-floor" data-act="compose">${I.plus}Post a trade</button>
       ${who}
+      <a class="bug-link" data-bug href="${TF.BUG_FORM}" target="_blank" rel="noopener">${I.bug}<span>Report a bug</span></a>
     </aside>
-    <header class="topbar"><a class="mark" href="#/">The Trading Floor</a>${ME ? `<button class="btn btn-floor btn-sm" data-act="compose">${I.plus}Post</button>` : `<button class="btn btn-floor btn-sm" data-act="${SESSION ? 'setup' : 'signin'}">${SESSION ? 'Set up' : 'Join'}</button>`}</header>
+    <header class="topbar"><a class="mark" href="#/">The Trading Floor</a><div class="top-acts"><a class="bug-ico" data-bug href="${TF.BUG_FORM}" target="_blank" rel="noopener" aria-label="Report a bug" title="Report a bug">${I.bug}</a>${ME ? `<button class="btn btn-floor btn-sm" data-act="compose">${I.plus}Post</button>` : `<button class="btn btn-floor btn-sm" data-act="${SESSION ? 'setup' : 'signin'}">${SESSION ? 'Set up' : 'Join'}</button>`}</div></header>
     <main class="main" id="main">${inner}</main>
     <nav class="tabbar" aria-label="Main">${tabs}</nav>
   </div>`;

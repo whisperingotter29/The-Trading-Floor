@@ -297,3 +297,12 @@ html.is-native .rail, html.is-native .tabbar, html.is-native .topbar, html.is-na
 .reel-acts .act[aria-pressed="true"] svg { stroke: var(--floor); fill: var(--floor); }
 .acts .act[data-act="clip-like"][aria-pressed="true"] svg { stroke: var(--floor); fill: var(--floor); }
 .acts .act[data-act="clip-save"][aria-pressed="true"] svg { stroke: var(--floor); fill: var(--floor); }
+
+/* Report a bug: a quiet link at the foot of the rail, an icon in the phone top bar */
+.rail .bug-link { display: flex; align-items: center; gap: 10px; padding: 0 10px; margin-top: -10px; font-size: 13px; color: var(--muted); }
+.rail .bug-link:hover { color: var(--ink); }
+.rail .bug-link svg { width: 18px; height: 18px; }
+.top-acts { display: flex; align-items: center; gap: 4px; }
+.bug-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r); color: var(--muted); }
+.bug-ico:hover { color: var(--ink); background: var(--board-2); }
+.bug-ico svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: square; }

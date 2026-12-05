@@ -23,7 +23,7 @@ function backend() {
 const FILES = [
   'index.html', 'privacy.html', 'terms.html',
   'styles.css', 'floor.css', 'legal.css',
-  'charts.js', 'env.js', 'data.js', 'app.js', 'landing.js', 'native.js',
+  'monitor.js', 'charts.js', 'env.js', 'data.js', 'app.js', 'landing.js', 'native.js',
   'favicon.svg', 'favicon.ico', 'apple-touch-icon.png',
   'icon-192.png', 'icon-512.png', 'site.webmanifest',
 ];
