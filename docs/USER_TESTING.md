@@ -26,13 +26,15 @@ Testers use the **live site**, https://the-trading-floor-green.vercel.app, and g
 
 **Invite** (send it yourself; edit to taste):
 
-> Hey [name], I'm building The Trading Floor, a social network where day traders post the trades they took (screenshot or screen recording, P/L, R:R) and the strategy behind them. Would you test it for about 15 minutes this week?
+> Hey [name], I'm building Trading Grounds (the app still shows its old name, The Trading Floor), a social network where day traders post the trades they took (screenshot or screen recording, P/L, R:R) and the strategy behind them. Would you test it for about 15 minutes this week?
 >
 > 1. Go to https://the-trading-floor-green.vercel.app and sign in with **Google** (email sign-in isn't switched on for everyone yet).
 > 2. Set up your profile, then post one real trade (a chart screenshot is enough).
 > 3. Like or comment on someone's trade, follow a trader, and look at Replays and News.
 > 4. Optional: write a strategy in the Strategy builder.
 > 5. Fill in this form (3 minutes): https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform
+>
+> If something breaks, tap **Report a bug** (bottom of the left menu, or the bug icon at the top on a phone): it fills in your device and page for you. What it is: https://whisperingotter29.github.io/trading-grounds/
 >
 > Everything you post is public on the site. Anything that breaks or confuses you is exactly what I need to hear. Thanks!
 
@@ -55,6 +57,27 @@ Testers use the **live site**, https://the-trading-floor-green.vercel.app, and g
 - Keep counting unique people (a name or email in the tracker), not form submissions.
 - Analyse every 10 responses (below), not only at the end.
 
+## Named tester round: 15-20 identifiable testers (after launch readiness)
+From the December meeting with PJ: before Phase 2, get feedback from 15-20 testers you can name, so every response can be followed up.
+- **Start only when** the UAT entry criteria in `docs/UAT.md` section 1 are all ticked (production database awake, Google sign-in published, the Floor seeded, form responses linked to a Sheet) and PJ has run the signed-in cases.
+- **Identifiable** means each tester is a row in the tracker with their name, how you know them and a contact, and their feedback form response can be matched to that row (ask them to put their first name in the form's last question, or note the time they submitted). Tell them their name stays in your private tracker and is not shown in the presentation.
+- **Mix:** at least 8 on a phone, at least 5 who have never seen the app, at least 3 who trade something other than futures, no more than 4 close friends.
+- **Send** the round 1 invite. Track invited, signed up, posted, form done. Nudge after 2 days.
+- **Compile** after the last response: run "Analysing feedback" above over all 15-20, copy each bug into the defect log with a D-number, and fill in the round's row in `docs/UAT.md` section 6.
+
+## Feedback presentation (before Phase 2)
+Ten slides, built from the compiled numbers, for PJ and the program:
+1. Trading Grounds in one line, and what Phase 1 set out to prove.
+2. Who tested: number of testers, phone vs laptop, markets they trade, how they were recruited.
+3. What they did: % who signed up, posted a trade, interacted, wrote a strategy (from the tracker and the site).
+4. Ratings: sign-up ease, posting ease, usefulness, look (averages out of 5) and NPS.
+5. What worked: the top 3 praise themes, each with one short quote (no names).
+6. What broke: bugs by severity, and which are already fixed (defect log).
+7. What confused people: the top usability themes raised by 3 or more testers.
+8. What they want next: feature votes (form Q10) ranked.
+9. Phase 2 plan: what changes because of this feedback, and what does not, and why.
+10. Asks and next checkpoint.
+
 ## Tester tracker columns
 Name · How you know them · Device · Round · Invited (date) · Signed up (Y/N) · Posted a trade (Y/N) · Form done (Y/N) · Watched live (Y/N) · Notes
 
@@ -66,7 +89,7 @@ Signed up and posted can be checked on the site itself: their profile shows thei
 3. Copy every answer to Q7-Q9 into a "Feedback log" tab. Tag each: bug, usability, feature request or praise. Give bugs a severity and a D-number in `docs/UAT.md`.
 4. Count tags. A theme raised by 3 or more people is a finding.
 5. Count Q10 votes (what to build next).
-6. Write a 5-line summary for the round in `docs/UAT.md` section 10.
+6. Write a 5-line summary for the round in `docs/UAT.md` section 6 (Results by round).
 
 ## Which fixes go in before the MVP is final
 Only "valuable minor" fixes, all three of:

@@ -8,10 +8,10 @@ This plan checks that the live web app meets its user stories and is ready for r
 | Project name | Trading Grounds. The beta app still shows its old name, The Trading Floor; renaming waits for a trademark search. |
 | Lead developer | Arjun |
 | Testing mentor | PJ |
-| UAT dates | Developer pre-check 2026-11-16 and 2026-12-05; PJ's production test at the next session; tester rounds from December 2026 |
+| UAT dates | Developer pre-check 2026-11-16, 2026-12-05 and 2026-12-20; PJ's production test at the next session; tester rounds from December 2026 |
 | Link to production | https://the-trading-floor-green.vercel.app |
 | GitHub repository | https://github.com/whisperingotter29/The-Trading-Floor |
-| Version under test | `main` at 252bc6a, deployed 2026-12-05 (adds Report a bug, Sentry wiring, the phone Replays fix) |
+| Version under test | `main` at f49ab65 (app code from 252bc6a, deployed 2026-12-05: Report a bug, Sentry wiring, the phone Replays fix) |
 | Feedback form | https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform |
 | Bug report form | https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform (also linked from every page of the app) |
 
@@ -20,19 +20,22 @@ Testing runs on the hosted production app only, with the production database. Ev
 
 **Browsers and devices**
 
-| | Version | How it is tested |
+| | Version (2026-12-20 run) | How it is tested |
 |---|---|---|
-| Chrome (macOS) | 158 | Automated signed-out run, plus manual signed-in cases |
-| Safari (macOS) | 27.0.1 | Automated signed-out run, plus manual signed-in cases |
-| Edge (macOS or Windows) | current | Automated signed-out run, plus manual signed-in cases |
-| Phone browsers | Safari on iPhone, Chrome on Android | Manual, by testers (UAT-14); layout also checked at 390 px |
+| Chrome | 159 (Linux, GitHub Actions; also macOS locally) | Automated signed-out run, plus manual signed-in cases |
+| Safari | 27.2 (macOS, GitHub Actions) | Automated signed-out run, plus manual signed-in cases |
+| Edge | 159 (Linux, GitHub Actions) | Automated signed-out run, plus manual signed-in cases |
+| Firefox | 162 (Linux, GitHub Actions) | Automated signed-out run, plus manual signed-in cases |
+| Phone browsers | Safari on iPhone, Chrome on Android | Manual, by testers (UAT-14); layout also checked automatically at 390 px (Firefox: 500 px, its smallest window) |
+
+The automated run is `tests/uat/run.py`. GitHub Actions (`.github/workflows/uat.yml`) runs it in all four browsers after each production deploy, every day, and on demand; each run's summary lists every check with its result.
 
 **Integrations under test:** Supabase Auth (Google sign-in and email code), the Postgres database with row-level security, Supabase Storage for uploads (50 MB limit), the `fetch-news` Edge Function (RSS and YouTube, every 15 minutes), Google Forms (bug reports and feedback). Sentry crash reporting is wired in but stays off until its DSN is added.
 
 **Excluded:** localhost and the staging environment (paused); the iPhone app (no TestFlight build yet); features built only on staging (settings and private accounts, the following feed, Trending, the new look); features not built (direct messages, notifications, verified P/L).
 
 **Entry criteria (before inviting testers)**
-- [x] Live site up; every page loads (section 2).
+- [ ] Live site up; every page loads (section 2). Production database paused on 2026-12-20 (D4).
 - [x] Feedback form and bug report form accepting responses.
 - [ ] Google sign-in works for an account outside the project team (Google Cloud, Google Auth Platform, Audience: publishing status **In production**).
 - [ ] The Floor has content: at least 5 real trades (1 screen recording) and 1 strategy. Today it has none.
@@ -41,27 +44,38 @@ Testing runs on the hosted production app only, with the production database. Ev
 **Exit criteria (acceptance).** Across a round of testers: 80% complete UAT-02, 04, 06 and 08 without help; no open critical or high defect in the core loop (sign up, post, see it, interact); average sign-up ease and posting ease at least 4 out of 5; average usefulness at least 3.5 out of 5; every reported bug logged with a severity and a decision.
 
 ## 2. Test execution log
-Status per browser. "Pass (auto)" means the automated signed-out run on 2026-12-05 passed; "Manual" means it needs a signed-in person (PJ or a tester); "Pending" means not run yet.
+Latest automated run: 2026-12-20, GitHub Actions, signed out, against production ([run](https://github.com/whisperingotter29/The-Trading-Floor/actions/runs/50581377013)). Every browser passed the same 8 of 12 checks. The 4 that failed (UAT-01, 10, 11 and the sign-in step of UAT-21) need data, and the production database was paused (D4), so they are marked Blocked rather than Fail. They are expected to pass once the database is restored; on 2026-12-05 they passed in Chrome. "Manual" means it needs a signed-in person (PJ or a tester).
 
-| Test ID | User story | Expected result | Chrome | Safari | Edge | Phone |
-|---|---|---|---|---|---|---|
-| UAT-01 | Browse without an account | Every main page loads in under 5 s with no error | Pass (auto) | Pending | Pending | Manual |
-| UAT-02 | Join with Google and set up a profile | Profile created; lands on the Floor | Sign-in sheet: Pass (auto). Rest: Manual | Manual | Manual | Manual |
-| UAT-03 | Sign in with an email code | Email arrives within a minute and signs in | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) |
-| UAT-04 | Post a trade from a screenshot | Post at the top of the Floor with the right P/L stamp | Manual | Manual | Manual | Manual |
-| UAT-05 | Post a screen recording | Uploads, plays, appears in Replays | Manual | Manual | Manual | Manual |
-| UAT-06 | Like, comment, save and share a post | Counts update; share link opens the post | Manual | Manual | Manual | Manual |
-| UAT-07 | Follow a trader | Button shows Following; counts change | Manual | Manual | Manual | Manual |
-| UAT-08 | Build and publish a strategy | Own page; listed in Discover | Manual | Manual | Manual | Manual |
-| UAT-09 | Search Explore | Right results; clear "No matches" message | Pass (auto, no-match case) | Pending | Pending | Manual |
-| UAT-10 | Read News | Videos play; Headlines filter; publisher links | Pass (auto) | Pending | Pending | Manual |
-| UAT-11 | Watch Replays | Clip plays; creator credit links to YouTube | Pass (auto) | Pending | Pending | Manual |
-| UAT-12 | Report and block | Report confirmed; blocked trader hidden | Manual | Manual | Manual | Manual |
-| UAT-13 | Delete a post and the account | Post gone everywhere; account removed | Manual | Manual | Manual | Manual |
-| UAT-14 | Use it on a phone | Nothing cut off; no sideways scroll | Pass (auto, 390 px) | Pending | Pending | Manual |
-| UAT-15 | Read Terms and Privacy | Both pages load and read well | Pass (auto) | Pending | Pending | Manual |
-| UAT-16 | Report a bug | Form opens with page, device and browser filled in | Pass (auto) | Pending | Pending | Manual |
-| UAT-17 | Find, follow and fork a strategy | Following count changes; fork opens the builder | Manual | Manual | Manual | Manual |
+| Test ID | User story | Expected result | Chrome | Safari | Edge | Firefox | Phone |
+|---|---|---|---|---|---|---|---|
+| UAT-01 | Browse without an account | Every main page loads in under 5 s with no error | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
+| UAT-02 | Join with Google and set up a profile | Profile created; lands on the Floor | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Manual |
+| UAT-03 | Sign in with an email code | Email arrives within a minute and signs in | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) |
+| UAT-04 | Post a trade from a screenshot | Post at the top of the Floor with the right P/L stamp | Manual | Manual | Manual | Manual | Manual |
+| UAT-05 | Post a screen recording | Uploads, plays, appears in Replays | Manual | Manual | Manual | Manual | Manual |
+| UAT-06 | Like, comment, save and share a post | Counts update; share link opens the post | Manual | Manual | Manual | Manual | Manual |
+| UAT-07 | Follow a trader | Button shows Following; counts change | Manual | Manual | Manual | Manual | Manual |
+| UAT-08 | Build and publish a strategy | Own page; listed in Discover | Manual | Manual | Manual | Manual | Manual |
+| UAT-09 | Search Explore | Right results; clear "No matches" message | Pass (auto, no-match case) | Pass (auto, no-match case) | Pass (auto, no-match case) | Pass (auto, no-match case) | Manual |
+| UAT-10 | Read News | Videos play; Headlines filter; publisher links | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
+| UAT-11 | Watch Replays | Clip plays; creator credit links to YouTube | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
+| UAT-12 | Report and block | Report confirmed; blocked trader hidden | Manual | Manual | Manual | Manual | Manual |
+| UAT-13 | Delete a post and the account | Post gone everywhere; account removed | Manual | Manual | Manual | Manual | Manual |
+| UAT-14 | Use it on a phone | Nothing cut off; no sideways scroll | Pass (auto, 390 px) | Pass (auto, 390 px) | Pass (auto, 390 px) | Pass (auto, 500 px) | Manual |
+| UAT-15 | Read Terms and Privacy | Both pages load and read well | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
+| UAT-16 | Report a bug | Form opens with page, device and browser filled in | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
+| UAT-17 | Find, follow and fork a strategy | Following count changes; fork opens the builder | Manual | Manual | Manual | Manual | Manual |
+| UAT-18 | Edit your profile and add a picture | "Profile saved"; changes stay after reload | Manual | Manual | Manual | Manual | Manual |
+| UAT-19 | Stay signed in, then sign out | Still signed in on return; "Signed out" | Manual | Manual | Manual | Manual | Manual |
+| UAT-20 | Filter the Floor and load more | Each filter matches; next 20 load | Manual | Manual | Manual | Manual | Manual |
+| UAT-21 | Sign in when asked and carry on | Sign-in sheet on a write action; back on the same page after | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Manual |
+| UAT-22 | Edit your own strategy | "Strategy saved"; no Edit on others' strategies | Manual | Manual | Manual | Manual | Manual |
+| UAT-23 | Open a shared post link | The post opens on top of the Floor | Manual | Manual | Manual | Manual | Manual |
+| UAT-24 | See the landing page and enter the app | Intro plays; Enter the floor opens the Floor | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
+| UAT-25 | Find the app from the Trading Grounds landing page | Page loads; app and form links work; fits a phone | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
+| UAT-26 | Use the iPhone app | Sign-in, camera, share and back gesture work | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope |
+
+**2026-12-20 details.** Builder and Profile loaded instantly in every browser. The Floor, Replays and News showed "Could not load this." after about 7 seconds; Explore and Discover took about 7 seconds and showed empty results. The bug form opened with the right browser chosen in each (Chrome, Safari, Edge, Firefox).
 
 ## 3. Detailed test cases (user stories)
 Each case gives the user story, what has to be true first, the exact inputs, the steps and the expected result. A case passes only if every expected result is met.
@@ -200,6 +214,70 @@ Each case gives the user story, what has to be true first, the exact inputs, the
 - **Steps:** Open Discover, sort by Most followed, Most forked and Newest, filter by a market, open a strategy, click Follow strategy, then Fork into builder.
 - **Expected result:** Sorting and filtering change the order and list. Follow strategy changes to Following and the following count goes up by one. Fork opens the builder with a copy of the steps; publishing it makes a new strategy credited to you, and the original's fork count goes up.
 
+### UAT-18: Edit your profile and add a picture
+- **User story:** As a trader, I want to change how my profile looks after joining, so that it stays accurate.
+- **Prerequisites:** Signed in with a profile. A square-ish photo (PNG or JPG).
+- **Inputs:** Display name `Test Trader Two`; bio `Edited during UAT`; markets add MNQ; badge colour changed; the photo.
+- **Steps:** Open Profile, click Edit profile, change the inputs and add the picture, click Save changes. Reload the page.
+- **Expected result:** The toast says "Profile saved". The new name, bio, markets and picture show on your profile and on your posts, and they are still there after reloading. The picture replaces the three-letter badge. The handle field cannot be changed.
+
+### UAT-19: Stay signed in, then sign out
+- **User story:** As a trader, I want to stay signed in between visits and be able to sign out, so that I do not have to log in every time but can leave a shared computer safely.
+- **Prerequisites:** Signed in with a profile.
+- **Steps:**
+  1. Close the tab, open the site again from a new tab.
+  2. On Profile, click Sign out.
+  3. Click Post a trade.
+- **Expected result:** Step 1: still signed in (your badge is in the rail). Step 2: the toast says "Signed out" and the Floor shows Join instead of your badge. Step 3: the sign-in sheet opens.
+
+### UAT-20: Filter the Floor and load more
+- **User story:** As a trader, I want to filter the feed to what interests me and keep scrolling, so that I can find relevant trades quickly.
+- **Prerequisites:** At least 25 posts on the Floor, with photos, videos, wins and losses (R1).
+- **Steps:** On the Floor click each filter chip: For you, Following, Photos, Videos, Wins, Losses. On For you, scroll to the bottom.
+- **Expected result:** Each chip highlights and the list changes to match it (Photos shows only images, Wins only positive P/L, and so on). An empty filter says "No posts match this filter yet." (Following with nobody followed: "No posts from people you follow yet."). Scrolling to the bottom loads the next 20 posts with no duplicates.
+
+### UAT-21: Sign in when asked and carry on
+- **User story:** As a visitor, I want to be asked to join only when I try to do something, and then have that action finish, so that joining does not lose what I was doing.
+- **Prerequisites:** Signed out, with an existing account.
+- **Steps:**
+  1. In Replays, click like on a clip. The sign-in sheet opens.
+  2. Sign in with Google.
+  3. Separately: in the Strategy builder, type a strategy name and two steps while signed out, click Publish strategy, then sign in.
+- **Expected result:** Step 1 opens "Sign in to the floor". After Google sign-in you come back to the page you were on (Replays), signed in, and one more click on like counts. The builder draft comes back after signing in with its name and steps (step images need adding again) and publishes.
+- **Remarks:** The signed-out part (step 1) is automated as UAT-21a.
+
+### UAT-22: Edit your own strategy
+- **User story:** As a trader, I want to fix or improve a strategy I published, so that followers see the current version.
+- **Prerequisites:** Signed in; a strategy you published (UAT-08).
+- **Inputs:** New summary `Updated during UAT`; a fourth step, Stop, "Stop above the sweep high".
+- **Steps:** Open your strategy page, click Edit strategy, change the inputs, click Save changes. Then open someone else's strategy.
+- **Expected result:** The toast says "Strategy saved" and the page shows the new summary and four steps. Someone else's strategy has no Edit strategy button, only Follow and Fork.
+
+### UAT-23: Open a shared post link
+- **User story:** As someone who was sent a link to a trade, I want it to open that trade straight away, so that I can see what my friend posted.
+- **Prerequisites:** A share link copied in UAT-06. A second browser that is signed out.
+- **Steps:** Paste the link into the signed-out browser.
+- **Expected result:** The Floor opens with that post on top in a window, with its chart or video, ticket and comments. Liking or commenting asks to sign in.
+
+### UAT-24: See the landing page and enter the app
+- **User story:** As a first-time visitor, I want a short introduction to what the site is, so that I know what I am looking at before I enter.
+- **Prerequisites:** none. To check reduced motion, turn on Reduce motion in the operating system's accessibility settings.
+- **Steps:** Open the site's home page. Wait for the opening bell. Scroll to the bottom. Click Enter the floor.
+- **Expected result:** The opening bell plays once and clears within a few seconds; the candle scene, strategy book and replays play as you scroll; the tab title is "The Trading Floor"; Enter the floor opens the Floor. With Reduce motion on, the page appears without the animations.
+
+### UAT-25: Find the app from the Trading Grounds landing page
+- **User story:** As someone who heard about Trading Grounds, I want a simple page that explains it and links to the app and the beta forms, so that I can try it and give feedback.
+- **Prerequisites:** none.
+- **Steps:** Open https://whisperingotter29.github.io/trading-grounds/ on a laptop and on a phone. Read the page. Click the link to the app, then the feedback form and bug form links.
+- **Expected result:** The page loads with the title "Trading Grounds: a social network for day traders", fits the phone screen with no sideways scroll, the app link opens https://the-trading-floor-green.vercel.app, and both form links open their Google Forms.
+
+### UAT-26: Use the iPhone app
+- **User story:** As a trader on an iPhone, I want an app with camera upload and native sharing, so that posting from my phone is quick.
+- **Prerequisites:** A TestFlight build (not yet available).
+- **Steps:** Install from TestFlight; sign in with Google (returns to the app); post a trade with the camera button; share a post; swipe back.
+- **Expected result:** Google sign-in returns to the app signed in; the camera and photo library open; sharing uses the iPhone share sheet; swiping back goes to the previous screen.
+- **Remarks:** Out of scope until there is a TestFlight build. Listed so every user story has a case.
+
 ## 4. Defect log
 Severity: **critical** blocks the core loop for everyone; **high** blocks a core task for some testers; **medium** works but is wrong or confusing; **low** is cosmetic.
 
@@ -210,6 +288,7 @@ Severity: **critical** blocks the core loop for everyone; **high** blocks a core
 | D3 | High (for testers) | Email sign-in only reaches the project team, so a tester without Google cannot join. | Sign in with an outside email address; no email arrives. | Open. Testers use Google; custom SMTP in Supabase before round 2. |
 | #3 | Medium | Deleting an account leaves its uploaded files in the public media bucket, though the Privacy page says they are deleted. | Delete an account that posted media; the file URL still opens. | Open. Fix before round 2. |
 | #4 | Low | Notification and display preferences can be read through the API. | Query the preferences table with the public key. | Later. |
+| D4 | Critical | The production Supabase project was paused for inactivity (free plan), so the Floor, Replays and News showed "Could not load this." and Explore and Discover came back empty, each after about 7 seconds. Found by the automated run on 2026-12-20 in all four browsers. | Open any data page. | Open. Restore the project in Supabase. Prevention: the daily UAT workflow now visits the site every day. |
 | R1 | Readiness | The Floor is empty: 0 posts, 0 strategies. | Open the Floor. | Open. Seed before round 1. |
 
 New bugs come in through the bug report form. Copy each one here with the next D-number, a severity and a decision (fix now, fix later or won't fix).
@@ -228,7 +307,7 @@ New bugs come in through the bug report form. Copy each one here with the next D
 | 3 (30-40) | | | | | | | | |
 
 ## 7. Final sign-off
-The system is acceptable for wider testing once every case above has run in Chrome, Safari and Edge and no critical or high defect is open, apart from D3, which has a workaround (Google sign-in).
+The system is acceptable for wider testing once every case above has run in Chrome, Safari, Edge and Firefox and no critical or high defect is open, apart from D3, which has a workaround (Google sign-in).
 
 | Role | Name | Signature | Date |
 |---|---|---|---|
