@@ -1,0 +1,7 @@
+# Only what the CLI needs to deploy Edge Functions to the existing projects.
+# Production: grcldjuolszcidfitxgo. Staging: oekffltpjxnpmzbqnwvk (paused).
+project_id = "The-Trading-Floor"
+
+[functions.fetch-news]
+# Called by pg_cron every 15 minutes without a user JWT.
+verify_jwt = false
