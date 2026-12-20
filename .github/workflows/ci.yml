@@ -1,0 +1,34 @@
+name: CI
+
+# Fast checks on every push and pull request. Vercel builds and deploys on its own
+# (Git integration); this catches broken JavaScript, a broken build and stray
+# staging or preview links before they ship.
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: JavaScript parses
+        run: for f in *.js build-web.mjs; do node --check "$f"; done
+
+      - name: Web build (what Vercel serves)
+        run: node build-web.mjs && test -s www/index.html && test -s www/env.js
+
+      - name: No staging or preview URLs in shared files
+        run: |
+          if git grep -nE 'git-staging|arjun-s-projects|the-trading-floor-[a-z0-9]{9}' -- '*.md' '*.html' '*.js'; then
+            echo "::error::Use the production URL https://the-trading-floor-green.vercel.app in docs and pages"
+            exit 1
+          fi
+
+      - name: UAT runner compiles
+        run: python3 -m py_compile tests/uat/run.py

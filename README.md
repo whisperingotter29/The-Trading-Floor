@@ -1,8 +1,13 @@
-# The Trading Floor
+# The Trading Floor (being renamed Trading Grounds)
 
-**Live app (use this for testing and sharing): https://the-trading-floor-green.vercel.app**. Landing page: https://whisperingotter29.github.io/trading-grounds/ (the app is being renamed Trading Grounds). Report bugs with the form linked at the bottom of the app's side rail, or https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform.
+| | |
+|---|---|
+| **Live app** (use this for testing and sharing) | https://the-trading-floor-green.vercel.app |
+| Landing page | https://whisperingotter29.github.io/trading-grounds/ |
+| Report a bug | https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform (also linked from every page of the app) |
+| Feedback form | https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform |
 
-Static front end (HTML/CSS/JS, GSAP from cdnjs) backed by Supabase for accounts, database and media storage. Deploy the folder to Vercel as a static site; there is no build step.
+Static front end (HTML/CSS/JS, GSAP from cdnjs) backed by Supabase for accounts, database and media storage. Vercel runs `npm run build` (`build-web.mjs` copies the site into `www/`) and serves `www/`; pushing `main` deploys the live app.
 
 ## Environments
 | | Production | Staging |
@@ -50,12 +55,21 @@ Accounts are created in the sign-up sheet (name, handle, three-letter badge). Po
 - Scene timing: the `KF` keyframe table in `landing.js`
 
 ## iOS app (Capacitor)
-The website is the single source of truth; the app wraps the same files.
-- `npm install` then `npm run ios:add` creates the Xcode project, `npm run ios:sync` updates it after changes, `npm run ios:open` opens Xcode. Needs a Mac with Xcode and an Apple Developer account for signing.
-- `build-web.mjs` copies the site into `www/` (the Capacitor `webDir`). `www/`, `ios/` and `node_modules/` are gitignored.
+The website is the single source of truth; the app in `mobile/` wraps the same files. See [mobile/README.md](mobile/README.md).
+- `npm run ios:sync` installs the Capacitor packages, builds the site into `mobile/www/` and syncs the Xcode project; `npm run ios:open` opens Xcode. Needs a Mac with Xcode and an Apple Developer account for signing.
+- The native project `mobile/ios/` is committed (signing, capabilities, Info.plist, icons). `www/` folders and `node_modules/` are gitignored.
 - `native.js` is inert in a browser. Inside the app it sets the status bar, hides the splash, routes the back gesture through app history, opens outside links in the system browser, and exposes `tfPickPhoto`, `tfShare` and `tfTap`.
 - Bundle id `app.thetradingfloor.ios`.
 
+## CI/CD (GitHub Actions)
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | every push and PR | JavaScript parses, web build works, no staging or preview URLs in docs and pages |
+| `uat.yml` | after each production deploy, daily, by hand | `tests/uat/run.py` against the live site in Chrome, Edge, Firefox and Safari; results in the run summary |
+| `claude.yml` | every PR; `@claude` in issues and comments | Claude reviews against `CLAUDE.md`, or answers and makes changes. Needs `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` |
+| `supabase.yml` | `supabase/functions/**` changes on `main`, or by hand | deploys `fetch-news` to production. Needs `SUPABASE_ACCESS_TOKEN` |
+
+Vercel deploys through its own Git integration. Secrets go in GitHub (Settings > Secrets and variables > Actions), never in the repo.
 ## Before a public launch
 - Enable the Google provider in Supabase Auth and add the site URL + redirect URLs.
 - Add custom SMTP (Resend/SendGrid) — the built-in email sender is rate limited and testing-only.

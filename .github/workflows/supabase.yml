@@ -1,0 +1,38 @@
+name: Deploy Supabase Edge Function
+
+# Deploys supabase/functions/fetch-news to production when it changes on main,
+# or by hand. Needs the repository secret SUPABASE_ACCESS_TOKEN (a personal access
+# token from supabase.com/dashboard/account/tokens); skips with a notice without it.
+# Database changes are not deployed from here yet: schema migrations are not in
+# the repo (issue #8).
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/functions/**', 'supabase/config.toml']
+  workflow_dispatch:
+
+concurrency: supabase-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: grcldjuolszcidfitxgo
+    steps:
+      - name: Check for the access token
+        id: cred
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Supabase deploy skipped: add SUPABASE_ACCESS_TOKEN in Settings > Secrets and variables > Actions"
+          fi
+      - uses: actions/checkout@v6
+        if: steps.cred.outputs.ok == 'true'
+      - uses: supabase/setup-cli@v1
+        if: steps.cred.outputs.ok == 'true'
+        with:
+          version: latest
+      - name: Deploy fetch-news
+        if: steps.cred.outputs.ok == 'true'
+        run: supabase functions deploy fetch-news --project-ref "$PROJECT_REF" --no-verify-jwt
