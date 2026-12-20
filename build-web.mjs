@@ -1,13 +1,15 @@
-/* Copies the site into www/ for Capacitor. The website at the repo root stays
-   the single source of truth: this just gathers what the app bundle needs. */
+/* Copies the site into www/ (served by Vercel) or, with --out, into another folder
+   such as mobile/www for the iOS app. The website at the repo root stays the single
+   source of truth: this just gathers what a bundle needs. */
 import { cp, mkdir, rm, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const out = join(root, 'www');
+const o = process.argv.indexOf('--out');
+const out = o > -1 ? resolve(process.argv[o + 1]) : join(root, 'www');
 
 /* Only builds of main talk to the production database. On Vercel that is the
    production deployment; for the iOS app it is whichever branch is checked out. */
@@ -48,4 +50,4 @@ await writeFile(join(out, 'env.js'), `window.TF_ENV = '${env}';\n`);
 
 const list = await readdir(out);
 await writeFile(join(out, 'build-info.json'), JSON.stringify({ built: new Date().toISOString(), files: list.length, backend: env }, null, 2));
-console.log(`www/ ready: ${list.length} files, backend: ${env}`);
+console.log(`${out} ready: ${list.length} files, backend: ${env}`);
