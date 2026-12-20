@@ -1,6 +1,13 @@
-# The Trading Floor
+# The Trading Floor (being renamed Trading Grounds)
 
-Static front end (HTML/CSS/JS, GSAP from cdnjs) backed by Supabase for accounts, database and media storage. Deploy the folder to Vercel as a static site; there is no build step.
+| | |
+|---|---|
+| **Live app** (use this for testing and sharing) | https://the-trading-floor-green.vercel.app |
+| Landing page | https://whisperingotter29.github.io/trading-grounds/ |
+| Report a bug | https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform (also linked from every page of the app) |
+| Feedback form | https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform |
+
+Static front end (HTML/CSS/JS, GSAP from cdnjs) backed by Supabase for accounts, database and media storage. Vercel runs `npm run build` (`build-web.mjs` copies the site into `www/`) and serves `www/`; pushing `main` deploys the live app.
 
 ## Backend
 - Supabase project `The-Trading-Floor` (`grcldjuolszcidfitxgo`). URL and publishable key are in `data.js` — the publishable key is meant to be public, access is controlled by row level security.
