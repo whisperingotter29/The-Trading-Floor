@@ -119,7 +119,7 @@ Each case gives the user story, what has to be true first, the exact inputs, the
   2. Fill in the inputs above. Watch the line under the ticket.
   3. Click Post to the floor.
   4. Negative checks: post with no file; amount `abc`; risk:reward `-1`; a 60 MB file; a .pdf file.
-- **Expected result:** The preview shows the image; the line reads "Shows on your post as +$420, risk:reward 1:2.5". After posting, the toast says "Posted to the floor", the post is at the top of the Floor and on your profile with a +$420 stamp, MGC 5m, New York, Long. Negative checks show: "Add a screenshot or screen recording of the trade."; "Enter the profit or loss as a dollar amount…"; "Write risk:reward as a number…"; "That file is over 50 MB…"; "That file type is not supported…".
+- **Expected result:** The preview shows the image; the line reads "Shows on your post as +$420, risk:reward 1:2.5". After posting, the toast says "Posted to the floor", and the post is at the top of the Floor and on your profile with that P/L stamp and MGC 5m, New York, Long. Negative checks show: "Add a screenshot or screen recording of the trade."; "Enter the profit or loss as a dollar amount…"; "Write risk:reward as a number…"; "That file is over 50 MB…"; "That file type is not supported…".
 
 ### UAT-05: Post a screen recording of a trade
 - **User story:** As a trader, I want to post a screen recording of my trade, so that people can watch how it played out.
