@@ -11,7 +11,7 @@ This plan checks that the live web app meets its user stories and is ready for r
 | UAT dates | Developer pre-check 2026-11-16, 2026-12-05 and 2026-12-20; PJ's production test at the next session; tester rounds from December 2026 |
 | Link to production | https://the-trading-floor-green.vercel.app |
 | GitHub repository | https://github.com/whisperingotter29/The-Trading-Floor |
-| Version under test | `main` at f49ab65 (app code from 252bc6a, deployed 2026-12-05: Report a bug, Sentry wiring, the phone Replays fix) |
+| Version under test | `main` at ee2efcc (app code from 252bc6a, deployed 2026-12-05: Report a bug, Sentry wiring, the phone Replays fix) |
 | Feedback form | https://docs.google.com/forms/d/e/1FAIpQLSeJ0w3AAMrQ9xkamegBcJvvmDU-46kA9L7X72-eOEIjG69C9A/viewform |
 | Bug report form | https://docs.google.com/forms/d/e/1FAIpQLScW1G_BEU1HncIMEmhNXgvM4h-dt8T1VzZAq55mcKiSbFe_XQ/viewform (also linked from every page of the app) |
 
@@ -35,7 +35,7 @@ The automated run is `tests/uat/run.py`. GitHub Actions (`.github/workflows/uat.
 **Excluded:** localhost and the staging environment (paused); the iPhone app (no TestFlight build yet); features built only on staging (settings and private accounts, the following feed, Trending, the new look); features not built (direct messages, notifications, verified P/L).
 
 **Entry criteria (before inviting testers)**
-- [ ] Live site up; every page loads (section 2). Production database paused on 2026-12-20 (D4).
+- [x] Live site up; every page loads (section 2). The production database was paused from 2026-12-15 and restored on 2026-12-20 (D4).
 - [x] Feedback form and bug report form accepting responses.
 - [ ] Google sign-in works for an account outside the project team (Google Cloud, Google Auth Platform, Audience: publishing status **In production**).
 - [ ] The Floor has content: at least 5 real trades (1 screen recording) and 1 strategy. Today it has none.
@@ -44,11 +44,11 @@ The automated run is `tests/uat/run.py`. GitHub Actions (`.github/workflows/uat.
 **Exit criteria (acceptance).** Across a round of testers: 80% complete UAT-02, 04, 06 and 08 without help; no open critical or high defect in the core loop (sign up, post, see it, interact); average sign-up ease and posting ease at least 4 out of 5; average usefulness at least 3.5 out of 5; every reported bug logged with a severity and a decision.
 
 ## 2. Test execution log
-Latest automated run: 2026-12-20, GitHub Actions, signed out, against production ([run](https://github.com/whisperingotter29/The-Trading-Floor/actions/runs/50581377013)). Every browser passed the same 8 of 12 checks. The 4 that failed (UAT-01, 10, 11 and the sign-in step of UAT-21) need data, and the production database was paused (D4), so they are marked Blocked rather than Fail. They are expected to pass once the database is restored; on 2026-12-05 they passed in Chrome. "Manual" means it needs a signed-in person (PJ or a tester).
+Latest automated run: 2026-12-20 15:25 UTC, GitHub Actions, signed out, against production, after the database was restored: every browser passed all 12 checks ([run 50643562982](https://github.com/whisperingotter29/The-Trading-Floor/actions/runs/50643562982)). An earlier run that day ([run](https://github.com/whisperingotter29/The-Trading-Floor/actions/runs/50581377013)) found the database paused (D4): UAT-01, 10, 11 and the sign-in step of UAT-21 were blocked. "Manual" means it needs a signed-in person (PJ or a tester).
 
 | Test ID | User story | Expected result | Chrome | Safari | Edge | Firefox | Phone |
 |---|---|---|---|---|---|---|---|
-| UAT-01 | Browse without an account | Every main page loads in under 5 s with no error | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
+| UAT-01 | Browse without an account | Every main page loads in under 5 s with no error | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
 | UAT-02 | Join with Google and set up a profile | Profile created; lands on the Floor | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Sign-in sheet: Pass (auto). Rest: Manual | Manual |
 | UAT-03 | Sign in with an email code | Email arrives within a minute and signs in | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) | Fail (D3) |
 | UAT-04 | Post a trade from a screenshot | Post at the top of the Floor with the right P/L stamp | Manual | Manual | Manual | Manual | Manual |
@@ -57,8 +57,8 @@ Latest automated run: 2026-12-20, GitHub Actions, signed out, against production
 | UAT-07 | Follow a trader | Button shows Following; counts change | Manual | Manual | Manual | Manual | Manual |
 | UAT-08 | Build and publish a strategy | Own page; listed in Discover | Manual | Manual | Manual | Manual | Manual |
 | UAT-09 | Search Explore | Right results; clear "No matches" message | Pass (auto, no-match case) | Pass (auto, no-match case) | Pass (auto, no-match case) | Pass (auto, no-match case) | Manual |
-| UAT-10 | Read News | Videos play; Headlines filter; publisher links | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
-| UAT-11 | Watch Replays | Clip plays; creator credit links to YouTube | Blocked (D4) | Blocked (D4) | Blocked (D4) | Blocked (D4) | Manual |
+| UAT-10 | Read News | Videos play; Headlines filter; publisher links | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
+| UAT-11 | Watch Replays | Clip plays; creator credit links to YouTube | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
 | UAT-12 | Report and block | Report confirmed; blocked trader hidden | Manual | Manual | Manual | Manual | Manual |
 | UAT-13 | Delete a post and the account | Post gone everywhere; account removed | Manual | Manual | Manual | Manual | Manual |
 | UAT-14 | Use it on a phone | Nothing cut off; no sideways scroll | Pass (auto, 390 px) | Pass (auto, 390 px) | Pass (auto, 390 px) | Pass (auto, 500 px) | Manual |
@@ -68,14 +68,14 @@ Latest automated run: 2026-12-20, GitHub Actions, signed out, against production
 | UAT-18 | Edit your profile and add a picture | "Profile saved"; changes stay after reload | Manual | Manual | Manual | Manual | Manual |
 | UAT-19 | Stay signed in, then sign out | Still signed in on return; "Signed out" | Manual | Manual | Manual | Manual | Manual |
 | UAT-20 | Filter the Floor and load more | Each filter matches; next 20 load | Manual | Manual | Manual | Manual | Manual |
-| UAT-21 | Sign in when asked and carry on | Sign-in sheet on a write action; back on the same page after | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Sign-in step: Blocked (D4). Rest: Manual | Manual |
+| UAT-21 | Sign in when asked and carry on | Sign-in sheet on a write action; back on the same page after | Sign-in step: Pass (auto). Rest: Manual | Sign-in step: Pass (auto). Rest: Manual | Sign-in step: Pass (auto). Rest: Manual | Sign-in step: Pass (auto). Rest: Manual | Manual |
 | UAT-22 | Edit your own strategy | "Strategy saved"; no Edit on others' strategies | Manual | Manual | Manual | Manual | Manual |
 | UAT-23 | Open a shared post link | The post opens on top of the Floor | Manual | Manual | Manual | Manual | Manual |
 | UAT-24 | See the landing page and enter the app | Intro plays; Enter the floor opens the Floor | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
 | UAT-25 | Find the app from the Trading Grounds landing page | Page loads; app and form links work; fits a phone | Pass (auto) | Pass (auto) | Pass (auto) | Pass (auto) | Manual |
 | UAT-26 | Use the iPhone app | Sign-in, camera, share and back gesture work | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope (no TestFlight build) | Not in scope |
 
-**2026-12-20 details.** Builder and Profile loaded instantly in every browser. The Floor, Replays and News showed "Could not load this." after about 7 seconds; Explore and Discover took about 7 seconds and showed empty results. The bug form opened with the right browser chosen in each (Chrome, Safari, Edge, Firefox).
+**2026-12-20 details.** Load times in all four browsers: the Floor under 1.2 s, Replays up to 1.0 s, News, Explore and Discover under 0.8 s, builder and Profile instant. News showed 24 videos and 7 source chips, and the CNBC chip showed only CNBC. Every Replays clip had a creator credit linking to YouTube. The bug form opened with the right browser chosen in each (Chrome, Safari, Edge, Firefox). News had not updated since 2026-12-15 while the database was paused; the first fetch after the restore ran at 15:30 UTC.
 
 ## 3. Detailed test cases (user stories)
 Each case gives the user story, what has to be true first, the exact inputs, the steps and the expected result. A case passes only if every expected result is met.
@@ -165,7 +165,7 @@ Each case gives the user story, what has to be true first, the exact inputs, the
 - **Prerequisites:** none (signed in or out).
 - **Inputs:** none.
 - **Steps:** Open News, play a video, switch to Headlines, pick one source chip, click a headline.
-- **Expected result:** Videos play; Headlines shows source chips (8 on 2026-12-05) and headline cards; picking a source shows only that source; a headline opens the publisher's page in a new tab. News is no more than about 15 minutes old.
+- **Expected result:** Videos play; Headlines shows source chips (8 on 2026-12-05, 7 on 2026-12-20) and headline cards; picking a source shows only that source; a headline opens the publisher's page in a new tab. News is no more than about 15 minutes old.
 
 ### UAT-11: Watch Replays
 - **User story:** As a trader, I want a vertical feed of trade recordings and creator clips, so that I can learn from how other people trade.
@@ -288,7 +288,7 @@ Severity: **critical** blocks the core loop for everyone; **high** blocks a core
 | D3 | High (for testers) | Email sign-in only reaches the project team, so a tester without Google cannot join. | Sign in with an outside email address; no email arrives. | Open. Testers use Google; custom SMTP in Supabase before round 2. |
 | #3 | Medium | Deleting an account leaves its uploaded files in the public media bucket, though the Privacy page says they are deleted. | Delete an account that posted media; the file URL still opens. | Open. Fix before round 2. |
 | #4 | Low | Notification and display preferences can be read through the API. | Query the preferences table with the public key. | Later. |
-| D4 | Critical | The production Supabase project was paused for inactivity (free plan), so the Floor, Replays and News showed "Could not load this." and Explore and Discover came back empty, each after about 7 seconds. Found by the automated run on 2026-12-20 in all four browsers. | Open any data page. | Open. Restore the project in Supabase. Prevention: the daily UAT workflow now visits the site every day. |
+| D4 | Critical | The production Supabase project was paused for inactivity (free plan), so the Floor, Replays and News showed "Could not load this." and Explore and Discover came back empty, each after about 7 seconds. News stopped updating after 2026-12-15. Found by the automated run on 2026-12-20 in all four browsers. | Open any data page. | Fixed 2026-12-20: project restored (Daybook's Supabase project was paused to free a free-plan slot); all four browsers pass 12 of 12 and news updates again. Prevention: the daily UAT workflow visits the site every day. |
 | R1 | Readiness | The Floor is empty: 0 posts, 0 strategies. | Open the Floor. | Open. Seed before round 1. |
 
 New bugs come in through the bug report form. Copy each one here with the next D-number, a severity and a decision (fix now, fix later or won't fix).
