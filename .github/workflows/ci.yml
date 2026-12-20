@@ -21,7 +21,7 @@ jobs:
         run: for f in *.js build-web.mjs; do node --check "$f"; done
 
       - name: Web build (what Vercel serves)
-        run: node build-web.mjs && test -s www/index.html && test -s www/env.js
+        run: node build-web.mjs && test -s www/index.html && test -s www/build-info.json
 
       - name: No staging or preview URLs in shared files
         run: |
